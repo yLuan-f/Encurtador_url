@@ -1,5 +1,7 @@
 package br.com.luan.urlshortener.modules.url.encoders;
 
+import java.util.UUID;
+
 public class Base62Encoder {
 
     private static final String BASE62_CHARACTERS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";

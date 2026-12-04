@@ -1,5 +1,6 @@
 package br.com.luan.urlshortener.modules.url.repositories;
 
+import br.com.luan.urlshortener.modules.url.encoders.Base62Encoder;
 import br.com.luan.urlshortener.modules.url.entities.UrlEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,8 +9,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.Optional;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.*;
 
 @DataJpaTest
 public class UrlRepositoryTest {
@@ -90,5 +90,16 @@ public class UrlRepositoryTest {
 
         assertThatThrownBy(() -> urlRepository.saveAndFlush(url2))
                 .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    public void the_id_is_assigned_right_after_save() {
+        var url = new UrlEntity();
+        var originalUrl = "https://www.example.com";
+
+        url.setOriginalUrl(originalUrl);
+        urlRepository.save(url);
+
+        assertThat(url.getId()).isNotNull();
     }
 }
