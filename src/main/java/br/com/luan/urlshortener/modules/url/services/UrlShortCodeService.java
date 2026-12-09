@@ -3,6 +3,8 @@ package br.com.luan.urlshortener.modules.url.services;
 import br.com.luan.urlshortener.modules.url.dtos.ShortUrlResponse;
 import br.com.luan.urlshortener.modules.url.encoders.Base62Encoder;
 import br.com.luan.urlshortener.modules.url.entities.UrlEntity;
+import br.com.luan.urlshortener.modules.url.exceptions.EmptyUrlException;
+import br.com.luan.urlshortener.modules.url.exceptions.InvalidProtocolException;
 import br.com.luan.urlshortener.modules.url.repositories.UrlRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -38,8 +40,17 @@ public class UrlShortCodeService {
 
     @Transactional
     public ShortUrlResponse createUrl(String originalUrl) {
+        if (originalUrl.isBlank()) {
+            throw new EmptyUrlException("URL não pode ser vazia");
+        }
+
+        if (!originalUrl.startsWith("http://") && !originalUrl.startsWith("https://")) {
+            throw new InvalidProtocolException("São aceitos apenas formatos: http:// e https://");
+        }
+
         var shortCode = createShortCode(originalUrl);
         var shortUrl = generateShortUrl(shortCode);
+
         return new ShortUrlResponse(shortCode, shortUrl);
     }
 
