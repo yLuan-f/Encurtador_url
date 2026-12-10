@@ -12,39 +12,6 @@ import java.time.LocalDateTime;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(InvalidProtocolException.class)
-    public ResponseEntity<ErrorResponse> handleInvalidProtocol(InvalidProtocolException ex) {
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.UNPROCESSABLE_ENTITY.value(),
-                "Formato de URL inválido",
-                ex.getMessage(),
-                LocalDateTime.now()
-        );
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(error);
-    }
-
-    @ExceptionHandler(EmptyUrlException.class)
-    public ResponseEntity<ErrorResponse> handleEmptyUrl(EmptyUrlException ex) {
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.UNPROCESSABLE_ENTITY.value(),
-                "URL vazia",
-                ex.getMessage(),
-                LocalDateTime.now()
-        );
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(error);
-    }
-
-    @ExceptionHandler(JsonWithoutAUrlFieldException.class)
-    public ResponseEntity<ErrorResponse> handleJsonWithoutField(JsonWithoutAUrlFieldException ex) {
-        ErrorResponse error = new ErrorResponse(
-                HttpStatus.UNPROCESSABLE_ENTITY.value(),
-                "O campo 'URL' é obrigatório",
-                ex.getMessage(),
-                LocalDateTime.now()
-        );
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(error);
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
         var fails = ex.getBindingResult().getFieldErrors();
