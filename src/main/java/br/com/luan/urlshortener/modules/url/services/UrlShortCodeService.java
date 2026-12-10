@@ -3,6 +3,7 @@ package br.com.luan.urlshortener.modules.url.services;
 import br.com.luan.urlshortener.modules.url.dtos.ShortUrlResponse;
 import br.com.luan.urlshortener.modules.url.encoders.Base62Encoder;
 import br.com.luan.urlshortener.modules.url.entities.UrlEntity;
+import br.com.luan.urlshortener.modules.url.exceptions.UrlNotFoundException;
 import br.com.luan.urlshortener.modules.url.repositories.UrlRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -42,6 +43,12 @@ public class UrlShortCodeService {
         var shortUrl = generateShortUrl(shortCode);
 
         return new ShortUrlResponse(shortCode, shortUrl);
+    }
+
+    public String findUrlByShortCode(String shortCode) {
+        var urlEntity = urlRepository.findByShortCode(shortCode)
+                .orElseThrow(() -> new UrlNotFoundException("URL não encontrada pelo código curto: " + shortCode));
+        return urlEntity.getOriginalUrl();
     }
 
     private String generateTemporaryCode() {
