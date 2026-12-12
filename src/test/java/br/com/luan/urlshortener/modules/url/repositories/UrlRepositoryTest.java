@@ -1,6 +1,5 @@
 package br.com.luan.urlshortener.modules.url.repositories;
 
-import br.com.luan.urlshortener.modules.url.encoders.Base62Encoder;
 import br.com.luan.urlshortener.modules.url.entities.UrlEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
